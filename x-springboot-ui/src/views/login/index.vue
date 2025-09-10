@@ -121,8 +121,8 @@ export default {
         loading: false,
       },
       ruleForm: {
-        username: 'admin',
-        password: 'admin',
+        username: '',
+        password: '',
         captcha: '',
         randomStr: Math.floor(Math.random() * 999999999)
       },

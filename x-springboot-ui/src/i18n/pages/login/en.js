@@ -1,8 +1,8 @@
 // 定义内容
 export default {
 	login: {
-		placeholder1: 'The user name admin or not is test',
-		placeholder2: 'Password: 123456',
+		placeholder1: 'Please enter Username',
+		placeholder2: 'Please enter Password',
 		placeholder3: 'Please enter the verification code',
 		btnText: 'Sign in',
 		link: {

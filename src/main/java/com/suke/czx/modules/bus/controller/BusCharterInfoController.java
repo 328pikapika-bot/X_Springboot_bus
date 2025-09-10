@@ -80,7 +80,7 @@ public class BusCharterInfoController extends AbstractController {
 
         // 车辆基本信息
         params.append("?vehicleNumber=").append(URLEncoder.encode(getValue(charterInfo.getVehicleNumber()), StandardCharsets.UTF_8.name()));
-        params.append("&vehicleColor=").append(URLEncoder.encode(getValue(charterInfo.getVehicleColor()), StandardCharsets.UTF_8.name()));
+//        params.append("&vehicleColor=").append(URLEncoder.encode(getValue(charterInfo.getVehicleColor()), StandardCharsets.UTF_8.name()));
 
         // 驾驶员与企业信息
         params.append("&driverName=").append(URLEncoder.encode(getValue(charterInfo.getDriverName()), StandardCharsets.UTF_8.name()));

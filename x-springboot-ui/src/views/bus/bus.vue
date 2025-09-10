@@ -21,20 +21,20 @@
         <el-table-column type="index" label="序号" width="50"/>
         <el-table-column prop="driverName" label="驾驶员" width="120px"></el-table-column>
         <el-table-column prop="vehicleNumber" label="车辆号牌" width="150px"></el-table-column>
-        <el-table-column prop="vehicleColor" label="车牌颜色" width="100px"></el-table-column>
+        <!--        <el-table-column prop="vehicleColor" label="车牌颜色" width="100px"></el-table-column>-->
         <el-table-column prop="signSerialNumber" label="标志牌顺序号" width="110px"></el-table-column>
-          <el-table-column prop="reserved1" label="企业签发人" width="120px"></el-table-column>
-        <el-table-column prop="viaLocation" label="途经地" width="400px"></el-table-column>
+        <el-table-column prop="reserved1" label="企业签发人" width="120px"></el-table-column>
+        <el-table-column prop="viaLocation" label="途经地" width="460px"></el-table-column>
         <el-table-column prop="startLocation" label="起始地" width="100px"></el-table-column>
         <el-table-column prop="endLocation" label="终到地" width="100px"></el-table-column>
-        <el-table-column prop="transportCompany" label="运输企业" show-overflow-tooltip width="180px"></el-table-column>
-        <el-table-column prop="validEnd" label="有效期止" :formatter="dateFormatter" width="150px"></el-table-column>
+        <el-table-column prop="transportCompany" label="运输企业" show-overflow-tooltip width="220px"></el-table-column>
         <el-table-column prop="validStart" label="有效期起" :formatter="dateFormatter" width="150px"></el-table-column>
+        <el-table-column prop="validEnd" label="有效期止" :formatter="dateFormatter" width="150px"></el-table-column>
         <el-table-column label="操作" width="250" fixed="right">
           <!--	<el-table-column prop="reserved2" label="备用字段2" show-overflow-tooltip></el-table-column>-->
           <!--	<el-table-column prop="reserved3" label="备用字段3" show-overflow-tooltip></el-table-column>-->
           <template #default="scope">
-            <el-button size="small" text type="primary" @click="getQrCodeUrlSee(scope.row)">查二维码</el-button>
+            <el-button size="small" text type="primary" @click="getQrCodeUrlSee(scope.row)">生成二维码</el-button>
             <el-button size="small" text type="primary" @click="onOpenAddOrEdit('edit', scope.row)">修改</el-button>
             <el-button size="small" text type="primary" @click="onRowDel(scope.row)">删除</el-button>
           </template>
@@ -71,23 +71,6 @@
           </el-row>
           <el-row :gutter="35">
             <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-              <el-form-item label="车辆号牌颜色">
-                <el-select style="width:100%" v-model="state.ruleForm.vehicleColor" placeholder="请选择车辆号牌颜色" clearable>
-                  <el-option label="黄色" value="黄色"></el-option>
-                  <el-option label="蓝色" value="蓝色"></el-option>
-                  <el-option label="绿色" value="绿色"></el-option>
-                  <el-option label="白色" value="白色"></el-option>
-                </el-select>
-              </el-form-item>
-            </el-col>
-            <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
-              <el-form-item label="运输企业">
-                <el-input v-model="state.ruleForm.transportCompany" placeholder="运输企业" clearable></el-input>
-              </el-form-item>
-            </el-col>
-          </el-row>
-          <el-row :gutter="35">
-            <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
               <el-form-item label="起始地">
                 <el-input v-model="state.ruleForm.startLocation" placeholder="起始地" clearable></el-input>
               </el-form-item>
@@ -104,18 +87,35 @@
                 <el-date-picker
                     style="width:100%"
                     v-model="state.ruleForm.validStart"
-                    type="datetime"
-                    format="yyyy-MM-dd HH:mm:ss"
-                    value-format="yyyy-MM-dd HH:mm:ss"
+                    type="date"
+                    format="yyyy-MM-dd"
+                    value-format="yyyy-MM-dd"
                     placeholder="有效期起"
                 ></el-date-picker>
               </el-form-item>
             </el-col>
             <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">
               <el-form-item label="有效期止">
-                <el-date-picker style="width:100%" v-model="state.ruleForm.validEnd" type="datetime"
-                                format="yyyy-MM-dd HH:mm:ss"
-                                value-format="yyyy-MM-dd HH:mm:ss" placeholder="有效期止" clearable></el-date-picker>
+                <el-date-picker style="width:100%" v-model="state.ruleForm.validEnd" type="date"
+                                format="yyyy-MM-dd"
+                                value-format="yyyy-MM-dd" placeholder="有效期止" clearable></el-date-picker>
+              </el-form-item>
+            </el-col>
+          </el-row>
+          <el-row :gutter="35">
+            <!--            <el-col :xs="24" :sm="12" :md="12" :lg="12" :xl="12" class="mb20">-->
+            <!--              <el-form-item label="车辆号牌颜色">-->
+            <!--                <el-select style="width:100%" v-model="state.ruleForm.vehicleColor" placeholder="请选择车辆号牌颜色" clearable>-->
+            <!--                  <el-option label="黄色" value="黄色"></el-option>-->
+            <!--                  <el-option label="蓝色" value="蓝色"></el-option>-->
+            <!--                  <el-option label="绿色" value="绿色"></el-option>-->
+            <!--                  <el-option label="白色" value="白色"></el-option>-->
+            <!--                </el-select>-->
+            <!--              </el-form-item>-->
+            <!--            </el-col>-->
+            <el-col :xs="24" :sm="24" :md="24" :lg="24" :xl="24" class="mb20">
+              <el-form-item label="运输企业">
+                <el-input v-model="state.ruleForm.transportCompany" placeholder="运输企业" clearable></el-input>
               </el-form-item>
             </el-col>
           </el-row>
@@ -142,17 +142,17 @@
           </el-row>
         </el-form>
         <template>
-					<span class="dialog-footer">
-						<el-button @click="onCancel" size="default">取 消</el-button>
-						<el-button type="primary" @click="onSubmit" :loading="state.submitBtn.loading"
-                       size="default">{{ state.dialog.submitTxt }}</el-button>
-            <el-button
-                type="primary"
-                @click="getQrCodeUrl(state.ruleForm)"
-                :loading="state.submitBtn.loading"
-                size="default"
-            >生成二维码</el-button>
-					</span>
+						<span class="dialog-footer">
+							<el-button @click="onCancel" size="default">取 消</el-button>
+							<el-button type="primary" @click="onSubmit" :loading="state.submitBtn.loading"
+                         size="default">{{ state.dialog.submitTxt }}</el-button>
+<!--            <el-button-->
+<!--                type="primary"-->
+<!--                @click="getQrCodeUrl(state.ruleForm)"-->
+<!--                :loading="state.submitBtn.loading"-->
+<!--                size="default"-->
+<!--            >生成二维码</el-button>-->
+						</span>
         </template>
       </div>
     </el-dialog>
@@ -161,7 +161,7 @@
     <el-dialog
         title="包车标志牌信息"
         :visible.sync="qrDialogVisible"
-        width="30%"
+        width="17.5%"
         center
     >
       <div class="qr-code-container">
@@ -239,7 +239,12 @@ export default {
     onOpenAddOrEdit(type, row) {
       if (type === 'edit') {
         this.state.submitBtn.type = 'edit';
-        this.state.ruleForm = row;
+        // 处理日期显示，仅保留年月日部分
+        this.state.ruleForm = {
+          ...row,
+          validStart: row.validStart ? row.validStart.split(' ')[0] : '',
+          validEnd: row.validEnd ? row.validEnd.split(' ')[0] : ''
+        };
         this.state.dialog.title = '修改包车备案信息';
         this.state.dialog.submitTxt = '修 改';
       } else {
@@ -252,7 +257,7 @@ export default {
           transportCompany: '', // 运输企业
           validEnd: '', // 有效期止
           validStart: '', // 有效期起
-          vehicleColor: '', // 车辆号牌颜色
+          // vehicleColor: '', // 车辆号牌颜色
           vehicleNumber: '', // 车辆号牌
           viaLocation: '', // 途经地
         };
@@ -289,8 +294,14 @@ export default {
     },
     onSubmit() {
       this.state.submitBtn.loading = true;
+      // 处理日期时间，添加默认时分秒
+      const formData = {
+        ...this.state.ruleForm,
+        validStart: this.state.ruleForm.validStart ? `${this.state.ruleForm.validStart} 00:00:00` : '',
+        validEnd: this.state.ruleForm.validEnd ? `${this.state.ruleForm.validEnd} 00:00:00` : ''
+      };
       if (this.state.submitBtn.type === 'edit') {
-        useBusApi().update(this.state.ruleForm).then(response => {
+        useBusApi().update(formData).then(response => {
           this.state.submitBtn.loading = false;
           this.closeDialog();
           this.fetchData()
@@ -298,7 +309,7 @@ export default {
           this.state.submitBtn.loading = false
         })
       } else {
-        useBusApi().add(this.state.ruleForm).then(response => {
+        useBusApi().add(formData).then(response => {
           this.state.submitBtn.loading = false;
           this.closeDialog();
           this.fetchData()

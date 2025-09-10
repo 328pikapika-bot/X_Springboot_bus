@@ -1,406 +1,210 @@
 <template>
-	<div class="home">
-		<!-- 用户信息 -->
-		<el-row :gutter="15">
-			<el-col :md="24" :lg="16" :xl="16" class="mb15">
-				<el-card shadow="hover">
-					<div slot="header">
-						<span>{{ $t('message.card.title1') }}</span>
-					</div>
-					<div class="user-item">
-						<div class="user-item-left">
-							<img :src="getUserInfos.photo" />
-						</div>
-						<div class="user-item-right overflow">
-							<el-row>
-								<el-col :span="24" class="right-title mb15 one-text-overflow"
-									>{{ currentTime }}，{{ getUserInfos.userName }}，{{ dailyMessage }}
-								</el-col>
-								<el-col :span="24">
-									<el-col :xs="12" :sm="12" :md="8" class="right-l-v">
-										<div class="right-label">昵称：</div>
-										<div class="right-value">{{userInfo.name}}</div>
-									</el-col>
-									<el-col :xs="12" :sm="12" :md="16" class="right-l-v">
-										<div class="right-label">身份：</div>
-										<div class="right-value">{{ userInfo.userName === 'admin' ? '超级管理' : '普通用户' }}</div>
-									</el-col>
-								</el-col>
-								<el-col :span="24" class="mt5">
-									<el-col :xs="12" :sm="12" :md="8" class="right-l-v">
-										<div class="right-label one-text-overflow">IP：</div>
-										<div class="right-value one-text-overflow">{{userInfo.loginIp}}</div>
-									</el-col>
-									<el-col :xs="12" :sm="12" :md="16" class="right-l-v">
-										<div class="right-label one-text-overflow">时间：</div>
-										<div class="right-value one-text-overflow">{{ userInfo.time }}</div>
-									</el-col>
-								</el-col>
-								<el-col :span="24" class="mt15">
-									<el-button size="small" icon="el-icon-edit-outline">修改信息 </el-button>
-									<el-button size="small" icon="el-icon-position" type="primary">发布活动</el-button>
-								</el-col>
-							</el-row>
-						</div>
-					</div>
-				</el-card>
-			</el-col>
-			<el-col :md="24" :lg="8" :xl="8" class="mb15">
-				<el-card shadow="hover">
-					<div slot="header">
-						<span>{{ $t('message.card.title2') }}</span>
-						<el-button class="home-card-more" type="text" @click="onOpenGitee">{{ $t('message.card.title3') }}</el-button>
-					</div>
-					<div class="info">
-						<Scroll :data="newsInfoList" class="info-scroll" :class-option="optionSingleHeight">
-							<ul class="info-ul">
-								<li v-for="(v, k) in newsInfoList" :key="k" class="info-item" @click="onNewsInfoListClick(v)">
-									<div class="info-item-left" v-text="v.title"></div>
-									<div class="info-item-right" v-text="v.date"></div>
-								</li>
-							</ul>
-						</Scroll>
-					</div>
-				</el-card>
-			</el-col>
-		</el-row>
+  <div class="simple-system-container">
+    <div class="container">
+      <!-- 头部信息 -->
+      <div class="header-info">{{ currentTime }}</div>
 
-		<!-- 推荐 -->
-		<el-card shadow="hover">
-			<div slot="header">
-				<span>{{ $t('message.card.title4') }}</span>
-				<el-button class="home-card-more" type="text" @click="onOpenGithub">{{ $t('message.card.title5') }}</el-button>
-			</div>
-			<el-row :gutter="15" class="home-recommend-row">
-				<el-col :sm="24" :md="12" :lg="6" :xl="6" v-for="(v, k) in recommendList" :key="k">
-					<div class="home-recommend" :style="{ 'background-color': v.bg }">
-						<i :class="v.icon" :style="{ color: v.iconColor }"></i>
-						<div class="home-recommend-auto">
-							<div>{{ v.title }}</div>
-							<div class="home-recommend-msg">{{ v.msg }}</div>
-						</div>
-					</div>
-				</el-col>
-			</el-row>
-		</el-card>
+      <!-- 系统标题 -->
+      <h1 class="system-title">包车信息管理系统</h1>
+      <!--      <p class="system-subtitle">专业运输企业解决方案</p>-->
 
-		<!-- charts -->
-		<el-row :gutter="15" class="mt15">
-			<el-col :md="24" :lg="8" :xl="8" class="mb15">
-				<el-card shadow="hover">
-					<div slot="header">
-						<span>{{ $t('message.card.title6') }}</span>
-					</div>
-					<div class="charts">
-						<div class="charts-right">
-							<div ref="homeStockRef" class="h100"></div>
-						</div>
-					</div>
-				</el-card>
-			</el-col>
-			<el-col :md="24" :lg="16" :xl="16" class="mb15">
-				<el-card shadow="hover">
-					<div slot="header">
-						<span>{{ $t('message.card.title7') }}</span>
-					</div>
-					<div class="charts">
-						<div class="charts-left mr7">
-							<div ref="homeLaboratoryRef" class="h100"></div>
-						</div>
-					</div>
-				</el-card>
-			</el-col>
-		</el-row>
+      <!-- 用户信息区域 -->
+      <div class="user-info-section">
+        <div class="user-info-grid">
+          <div class="user-info-item"><strong>昵称：</strong>{{ userInfo.name }}</div>
+          <div class="user-info-item"><strong>身份：</strong>{{ userInfo.userName === 'admin' ? '超级管理' : '普通用户' }}</div>
+          <div class="user-info-item"><strong>IP：</strong>{{ userInfo.loginIp }}</div>
+          <div class="user-info-item"><strong>时间：</strong>{{ userInfo.time }}</div>
+        </div>
+      </div>
 
-		<!-- 履约超时预警 -->
-		<el-row :gutter="15">
-			<el-col :md="24" :lg="16" :xl="16" class="home-lg">
-				<el-card shadow="hover">
-					<div slot="header">
-						<span>{{ $t('message.card.title8') }}</span>
-					</div>
-					<div class="charts">
-						<div class="charts-left mr7">
-							<div ref="homeOvertimeRef" class="h100"></div>
-						</div>
-					</div>
-				</el-card>
-			</el-col>
-			<el-col :md="24" :lg="8" :xl="8">
-				<el-card shadow="hover">
-					<div slot="header">
-						<span>{{ $t('message.card.title9') }}</span>
-					</div>
-					<div class="home-charts">
-						<div class="home-charts-item" v-for="(v, k) in chartsRightList" :key="k">
-							<div class="home-charts-item-left">
-								<div class="home-charts-item-title">{{ v.title }}</div>
-								<div class="home-charts-item-num" :style="{ color: v.color }" :id="`titleNum${k + 1}`"></div>
-							</div>
-							<div class="home-charts-item-right">
-								<i :class="v.icon" :style="{ 'background-color': v.iconBg, color: v.color }"></i>
-							</div>
-						</div>
-					</div>
-				</el-card>
-			</el-col>
-		</el-row>
-	</div>
+      <!-- 系统介绍 -->
+      <div class="system-intro">
+        <p>{{ dailyMessage }}</p>
+        <p>专为运输企业打造的全方位管理平台，集成核心功能模块，提供专业的运输解决方案。系统支持运输企业客运包车驾驶员信息备案、包车标志牌电子化管理以及跨区域运输信息快速核验，提升企业运营效率和管理水平。</p>
+
+        <div class="feature-list">
+          <div class="feature-item">电子二维码生成</div>
+          <div class="feature-item">驾驶员资料管理</div>
+          <div class="feature-item">用户登录管理</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script>
-import * as echarts from 'echarts';
-import Scroll from 'vue-seamless-scroll';
-import { CountUp } from 'countup.js';
-import { Session } from '@/utils/storage';
-import { formatAxis } from '@/utils/formatTime';
-import { recommendList, chartsRightList, newsInfoList, dailyMessage } from './mock';
 export default {
-	name: 'home',
-	components: { Scroll },
-	data() {
-		return {
-			recommendList,
-			chartsRightList,
-			newsInfoList,
-			userInfo: {},
-			dailyMessage: {},
-			charts: {
-				theme: '',
-				bgColor: '',
-			},
-			global: {
-				homeChartOne: null,
-				homeChartTwo: null,
-				homeCharThree: null,
-				dispose: [null, '', undefined],
-			},
-		};
-	},
-	created() {
-		this.initUserInfo();
-		this.initDailyMessage();
-	},
-	computed: {
-		currentTime() {
-			return formatAxis(new Date());
-		},
-		optionSingleHeight() {
-			return {
-				singleHeight: 28,
-				limitMoveNum: 8,
-				waitTime: 2000,
-			};
-		},
-		getUserInfos() {
-			return this.$store.state.userInfos.userInfos;
-		},
-	},
-	mounted() {
-		this.initHomeStock();
-		this.initHomeLaboratory();
-		this.initHomeOvertime();
-		this.initNumCountUp();
-	},
-	methods: {
-		// 初始化数字滚动
-		initNumCountUp() {
-			this.$nextTick(() => {
-				new CountUp('titleNum1', Math.random() * 100000).start();
-				new CountUp('titleNum2', Math.random() * 100000).start();
-				new CountUp('titleNum3', Math.random() * 100000).start();
-			});
-		},
-		// 库存作业
-		initHomeStock() {
-			if (!this.global.dispose.some((b) => b === this.global.homeChartOne)) this.global.homeChartOne.dispose();
-			this.global.homeChartOne = echarts.init(this.$refs.homeStockRef, this.charts.theme);
-			const option = {
-				backgroundColor: this.charts.bgColor,
-				grid: {
-					top: 50,
-					right: 20,
-					bottom: 30,
-					left: 30,
-				},
-				tooltip: {
-					trigger: 'item',
-				},
-				legend: {
-					left: 'center',
-				},
-				series: [
-					{
-						name: '邮件营销',
-						type: 'pie',
-						radius: ['40%', '70%'],
-						avoidLabelOverlap: false,
-						itemStyle: {
-							borderRadius: 10,
-							borderColor: '#fff',
-							borderWidth: 2,
-						},
-						data: [
-							{ value: 580, name: '邮件营销' },
-							{ value: 300, name: '视频广告' },
-							{ value: 230, name: '联盟广告' },
-						],
-						top: 30,
-					},
-				],
-			};
-			this.global.homeChartOne.setOption(option);
-			window.addEventListener('resize', () => {
-				this.global.homeChartOne.resize();
-			});
-		},
-		// 履约情况
-		initHomeLaboratory() {
-			if (!this.global.dispose.some((b) => b === this.global.homeChartTwo)) this.global.homeChartTwo.dispose();
-			this.global.homeChartTwo = echarts.init(this.$refs.homeLaboratoryRef, this.charts.theme);
-			const option = {
-				backgroundColor: this.charts.bgColor,
-				grid: {
-					top: 50,
-					right: 20,
-					bottom: 30,
-					left: 30,
-				},
-				tooltip: {
-					trigger: 'axis',
-				},
-				legend: {
-					data: ['预购队列', '最新成交价'],
-					right: 13,
-				},
-				xAxis: {
-					data: ['衬衫', '羊毛衫', '雪纺衫', '裤子', '高跟鞋', '袜子'],
-				},
-				yAxis: [
-					{
-						type: 'value',
-						name: '价格',
-					},
-				],
-				series: [
-					{
-						name: '预购队列',
-						type: 'bar',
-						data: [5, 20, 36, 10, 10, 20],
-					},
-					{
-						name: '最新成交价',
-						type: 'line',
-						data: [15, 20, 16, 20, 30, 8],
-					},
-				],
-			};
-			this.global.homeChartTwo.setOption(option);
-			window.addEventListener('resize', () => {
-				this.global.homeChartTwo.resize();
-			});
-		},
-		// 缺货监控
-		initHomeOvertime() {
-			if (!this.global.dispose.some((b) => b === this.global.homeCharThree)) this.global.homeCharThree.dispose();
-			this.global.homeCharThree = echarts.init(this.$refs.homeOvertimeRef, this.charts.theme);
-			const option = {
-				backgroundColor: this.charts.bgColor,
-				grid: {
-					top: 50,
-					right: 20,
-					bottom: 30,
-					left: 30,
-				},
-				tooltip: {
-					trigger: 'axis',
-				},
-				legend: {
-					data: ['订单数量', '超时数量', '在线数量', '预警数量'],
-					right: 13,
-				},
-				xAxis: {
-					data: ['1月', '2月', '3月', '4月', '5月', '6月', '7月', '8月', '9月', '10月', '11月', '12月'],
-				},
-				yAxis: [
-					{
-						type: 'value',
-						name: '数量',
-					},
-				],
-				series: [
-					{
-						name: '订单数量',
-						type: 'bar',
-						data: [5, 20, 36, 10, 10, 20, 11, 13, 10, 9, 17, 19],
-					},
-					{
-						name: '超时数量',
-						type: 'bar',
-						data: [15, 12, 26, 15, 11, 16, 31, 13, 5, 16, 13, 15],
-					},
-					{
-						name: '在线数量',
-						type: 'line',
-						data: [15, 20, 16, 20, 30, 8, 16, 19, 12, 18, 19, 14],
-					},
-					{
-						name: '预警数量',
-						type: 'line',
-						data: [10, 10, 13, 12, 15, 18, 19, 10, 12, 15, 11, 17],
-					},
-				],
-			};
-			this.global.homeCharThree.setOption(option);
-			window.addEventListener('resize', () => {
-				this.global.homeCharThree.resize();
-			});
-		},
-		// 随机语录
-		initDailyMessage() {
-			this.dailyMessage = dailyMessage[Math.floor(Math.random() * dailyMessage.length)];
-		},
-		// 初始化登录信息
-		initUserInfo() {
-      // eslint-disable-next-line no-console
-      console.log("初始化登录信息")
-			if (!Session.get('userInfo')) return false;
-			this.userInfo = Session.get('userInfo');
-		},
-		// 消息通知当前项点击
-		onNewsInfoListClick(v) {
-			window.open(v.link);
-		},
-		// 跳转到 github
-		onOpenGithub() {
-			window.open('https://github.com/yzcheng90/x-springboot-ui');
-		},
-	},
-	watch: {
-		// 监听 vuex 数据变化
-		'$store.state.themeConfig.themeConfig.isIsDark': {
-			handler(isIsDark) {
-				this.$nextTick(() => {
-					this.charts.theme = isIsDark ? 'dark' : '';
-					this.charts.bgColor = isIsDark ? 'transparent' : '';
-					setTimeout(() => {
-						this.initHomeStock();
-					}, 500);
-					setTimeout(() => {
-						this.initHomeLaboratory();
-					}, 700);
-					setTimeout(() => {
-						this.initHomeOvertime();
-					}, 1000);
-				});
-			},
-			deep: true,
-			immediate: true,
-		},
-	},
+  name: 'SimpleInfoSystem',
+  data() {
+    return {
+      // 模拟数据，实际项目中从API或store获取
+      currentTime: '2025-09-09 23:07:47 星期二 第三季度',
+      userInfo: {
+        name: '系统管理员',
+        userName: 'admin',
+        loginIp: '192.168.1.1',
+        time: '2025-09-09 23:05:47'
+      },
+      dailyMessage: '欢迎使用包车信息管理系统，祝您工作顺利！'
+    };
+  },
+  methods: {
+    // 可以添加需要的方法
+  }
 };
 </script>
 
 <style scoped lang="scss">
-@import './index.scss';
+// 颜色变量定义
+$primary: #165DFF;
+$success: #4CAF50;
+$bg-light: #F5F7FA;
+$bg-white: #FFFFFF;
+$text-primary: #1D2129;
+$text-secondary: #4E5969;
+$text-tertiary: #86909C;
+$border-radius: 12px;
+$shadow-sm: 0 2px 8px rgba(0,0,0,0.03);
+$shadow-md: 0 2px 12px rgba(0,0,0,0.04);
+
+.simple-system-container {
+  background-color: #F7F8FA;
+  min-height: 100vh;
+  padding: 20px;
+  color: $text-primary;
+  opacity: 0;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: $bg-white;
+  padding: 60px;
+  border-radius: $border-radius;
+  box-shadow: $shadow-md;
+}
+
+.header-info {
+  margin-bottom: 30px;
+  font-size: 14px;
+  color: $text-tertiary;
+}
+
+.system-title {
+  font-size: 36px;
+  font-weight: bold;
+  margin-bottom: 15px;
+  color: $text-primary;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+}
+
+.system-subtitle {
+  font-size: 16px;
+  color: $text-secondary;
+  margin-bottom: 30px;
+}
+
+.user-info-section {
+  background-color: $bg-light;
+  padding: 25px;
+  border-radius: $border-radius;
+  margin-bottom: 35px;
+  box-shadow: $shadow-sm;
+}
+
+.user-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.user-info-item {
+  font-size: 15px;
+
+  strong {
+    display: inline-block;
+    width: 80px;
+    color: $text-primary;
+  }
+}
+
+.system-intro {
+  line-height: 1.8;
+
+  p {
+    margin-bottom: 18px;
+    font-size: 15px;
+    color: $text-secondary;
+  }
+}
+
+.feature-list {
+  margin-top: 25px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.feature-item {
+  flex: 0 0 calc(33.333% - 14px);
+  background: $bg-white;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: $shadow-sm;
+  transition: all 0.3s ease;
+  font-size: 15px;
+  text-align: center;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .container {
+    padding: 40px 20px;
+  }
+
+  .user-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .system-title {
+    font-size: 28px;
+  }
+
+  .feature-item {
+    flex: 0 0 100%;
+  }
+
+  .simple-system-container {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-info-item {
+    font-size: 14px;
+  }
+
+  .system-intro p {
+    font-size: 14px;
+  }
+
+  .feature-item {
+    padding: 15px;
+    font-size: 14px;
+  }
+}
 </style>

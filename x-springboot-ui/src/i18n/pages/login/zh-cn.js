@@ -1,8 +1,8 @@
 // 定义内容
 export default {
 	login: {
-		placeholder1: '用户名 admin',
-		placeholder2: '密码：123456',
+		placeholder1: '请输入用户名',
+		placeholder2: '请输入密码',
 		placeholder3: '请输入验证码',
 		btnText: '登 录',
 		link: {
