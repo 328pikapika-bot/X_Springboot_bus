@@ -27,8 +27,21 @@ module.exports = {
 		// 移除打包后 index.html 所有打包好的文件都预加载行为
 		config.plugins.delete('preload');
 		config.plugins.delete('prefetch');
+		// 为fast-png模块添加babel转译规则
+		config.module
+			.rule('fast-png')
+			.test(/\.js$/)
+			.include.add(/node_modules\/fast-png/)
+			.end()
+			.use('babel-loader')
+			.loader('babel-loader')
+			.options({
+				presets: ['@babel/preset-env']
+			})
+			.end();
 	},
 	css: {
 		extract: { ignoreOrder: true },
 	},
+
 };
