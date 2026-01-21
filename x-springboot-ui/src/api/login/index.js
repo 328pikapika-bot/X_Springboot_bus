@@ -11,7 +11,7 @@ export function useLoginApi() {
 			return request({
 				url: '/token/login',
 				method: 'post',
-				params: params
+				data: params
 			});
 		},
 		signOut: () => {

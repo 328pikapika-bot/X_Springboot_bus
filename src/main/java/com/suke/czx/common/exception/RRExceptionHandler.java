@@ -12,7 +12,8 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.nio.file.AccessDeniedException;
 
 /**
- * 异常处理器
+ * 全局异常处理器
+ * 统一处理系统中抛出的各类异常，返回标准格式响应
  *
  * @author czx
  * @email object_czx@163.com
@@ -20,7 +21,7 @@ import java.nio.file.AccessDeniedException;
  */
 @Slf4j
 @RestControllerAdvice
-public class RRExceptionHandler extends R {
+public class RRExceptionHandler {
     /**
      * 自定义异常
      */

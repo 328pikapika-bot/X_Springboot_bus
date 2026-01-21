@@ -184,7 +184,7 @@
                         userId: '', // 账户名称
                         username: '', // 账户名称
                         mobile: '', // 手机号
-                        email: '', // 邮箱
+                        email: '123321@qq.com', // 邮箱
                         password: '', // 账户密码
                         status: 1, // 用户状态
                     };

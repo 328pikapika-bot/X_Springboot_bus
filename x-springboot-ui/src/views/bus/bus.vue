@@ -2,7 +2,7 @@
   <div class="system-user-container layout-padding">
     <el-card shadow="hover" class="layout-padding-auto">
       <div class="system-user-search mb15">
-        <el-input size="default" v-model="state.tableData.param.keyword" placeholder="请输入名称"
+        <el-input size="default" v-model="state.tableData.param.driverName" placeholder="请输入驾驶员名称"
                   style="max-width: 180px"></el-input>
         <el-button size="default" type="primary" class="ml10" @click="fetchData()">
           <el-icon>
@@ -34,7 +34,7 @@
             <el-button size="small" text type="primary" @click="getQrCodeUrlSee(scope.row)">生成二维码</el-button>
             <el-button size="small" text type="primary" @click="downloadPDF(scope.row)">下载电子凭证</el-button>
             <el-button size="small" text type="primary" @click="onOpenAddOrEdit('edit', scope.row)">修改</el-button>
-            <el-button size="small" text type="primary" @click="onRowDel(scope.row)">删除</el-button>
+            <el-button size="small" text type="danger" @click="onRowDel(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -54,7 +54,13 @@
     </el-card>
 
     <div id="pdf-template" style="position: absolute; left: -9999px; top: 0; width: 210mm; height: 297mm; padding: 40px; font-family: 'SimSun', '宋体', 'STSong', serif !important; box-sizing: border-box;">
-      <!-- 移除水印元素 -->
+      <!-- 水印层：直接在HTML模板中嵌入水印 -->
+      <div class="watermark-container">
+        <div class="watermark-text">请关注"河北交通"公众号进行核验</div>
+        <div class="watermark-text">请关注"河北交通"公众号进行核验&emsp;&emsp;&emsp;请关注"河北交通"公众号进行核验</div>
+        <div class="watermark-text">请关注"河北交通"公众号进行核验&emsp;&emsp;&emsp;请关注"河北交通"公众号进行核验</div>
+        <div class="watermark-text">请关注"河北交通"公众号进行核验</div>
+      </div>
 
       <!-- 双层边框 -->
       <div class="outer-border" style="border: 1px solid #000; padding: 5px; height: 100%; box-sizing: border-box; position: relative;">
@@ -76,7 +82,7 @@
           </div>
 
           <!-- 二维码 -->
-          <div style="position: absolute; bottom: 120px; right: 80px;">
+          <div style="position: absolute; bottom: 20px; right: 20px;">
             <img :src="pdfData.qrCode" style="width: 250px; height: 250px;" v-if="pdfData.qrCode" />
           </div>
         </div>
@@ -161,20 +167,20 @@
           </el-row>
         </el-form>
         <template>
-					<span class="dialog-footer">
-						<el-button @click="onCancel" size="default">取 消</el-button>
-						<el-button type="primary" @click="onSubmit" :loading="state.submitBtn.loading"
-                       size="default">{{ state.dialog.submitTxt }}</el-button>
-					</span>
+						<span class="dialog-footer">
+							<el-button @click="onCancel" size="default">取 消</el-button>
+							<el-button type="primary" @click="onSubmit" :loading="state.submitBtn.loading"
+                         size="default">{{ state.dialog.submitTxt }}</el-button>
+						</span>
         </template>
       </div>
     </el-dialog>
 
     <!-- 二维码弹窗 -->
     <el-dialog
-        title="包车标志牌信息"
+        title="省内包车标志牌信息"
         :visible.sync="qrDialogVisible"
-        width="20%"
+        width="40%"
         center
     >
       <div class="qr-code-container">
@@ -215,7 +221,8 @@ export default {
           param: {
             current: 1,
             limit: 10,
-            keyword: '',
+            driverName: '',
+            reserved2: '0',//区分省内外标识（省内0，省外1）
           }
         },
         dialog: {
@@ -236,6 +243,7 @@ export default {
           vehicleNumber: '', // 车辆号牌
           viaLocation: '', // 途经地
           reserved1: '', // 企业签发人
+          reserved2: '', // 区分省内外标识（省内0，省外1）
         },
         submitBtn: {
           loading: false,
@@ -272,7 +280,7 @@ export default {
           validStart: row.validStart ? row.validStart.split(' ')[0] : '',
           validEnd: row.validEnd ? row.validEnd.split(' ')[0] : ''
         };
-        this.state.dialog.title = '修改包车备案信息';
+        this.state.dialog.title = '修改省内包车备案信息';
         this.state.dialog.submitTxt = '修 改';
       } else {
         this.state.submitBtn.type = 'add';
@@ -287,8 +295,9 @@ export default {
           // vehicleColor: '', // 车辆号牌颜色
           vehicleNumber: '', // 车辆号牌
           viaLocation: '', // 途经地
+          reserved2: '0', // 区分省内外标识（省内0，省外1）
         };
-        this.state.dialog.title = '新增包车备案信息';
+        this.state.dialog.title = '新增省内包车备案信息';
         this.state.dialog.submitTxt = '新 增';
       }
       this.state.dialog.isShowDialog = true;
@@ -345,28 +354,6 @@ export default {
         })
       }
     },
-    getQrCodeUrl(formData) {  // 接收表单数据参数
-      console.log('二维码---', formData);
-      this.loading = true;
-      useBusApi().generateQrCode(formData)  // 使用传入的表单数据
-          .then(res => {
-            console.log('二维码接口响应:', res);
-            if (res.code === 0 && typeof res.qrCode === 'string') {
-              this.qrCodeUrl = res.qrCode;
-              this.qrDialogVisible = true;
-              this.$message.success('二维码生成成功');
-            } else {
-              this.$message.error(`生成二维码失败: ${res.msg || '未获取到有效图片数据'}`);
-            }
-          })
-          .catch(error => {
-            console.error('生成二维码接口异常:', error);
-            this.$message.error('网络错误，无法生成二维码');
-          })
-          .finally(() => {
-            this.loading = false;
-          });
-    },
     getQrCodeUrlSee(formData) {  // 接收表单数据参数
       console.log('二维码---', formData);
       this.loading = true;
@@ -396,28 +383,6 @@ export default {
         this.fetchData()
       })
     },
-    // // 新增：移除外部字体链接
-    // removeExternalFonts() {
-    //   const links = document.getElementsByTagName('link');
-    //   Array.from(links).forEach(link => {
-    //     if (link.href.includes('netdna.bootstrapcdn.com') || link.href.includes('font-awesome')) {
-    //       link.remove();
-    //       console.log('已移除外部字体链接:', link.href);
-    //     }
-    //   });
-    // },
-    //
-    // // 新增：阻止外部资源请求
-    // blockExternalResources() {
-    //   const originalFetch = window.fetch;
-    //   window.fetch = function(url, options) {
-    //     if (url.includes('font-awesome') || url.includes('netdna.bootstrapcdn.com')) {
-    //       console.log('已阻止外部资源请求:', url);
-    //       return Promise.resolve(new Response(JSON.stringify({}), { status: 200 }));
-    //     }
-    //     return originalFetch.apply(this, arguments);
-    //   };
-    // },
     /**
      * 格式化有效期（仅保留日期部分）
      */
@@ -428,7 +393,7 @@ export default {
     },
 
     /**
-     * 下载PDF文件（格式修复版）
+     * 下载PDF文件（HTML模板水印版）
      */
     downloadPDF(row) {
       this.pdfData = { ...row, qrCode: '' };
@@ -452,51 +417,52 @@ export default {
     },
 
     /**
-     * 填充PDF模板数据
-     */
-    fillPdfTemplate(row, qrCode) {
-      document.getElementById('pdf-signSerialNumber').textContent = row.signSerialNumber || '';
-      document.getElementById('pdf-startLocation').textContent = row.startLocation || '';
-      document.getElementById('pdf-endLocation').textContent = row.endLocation || '';
-      document.getElementById('pdf-viaLocation').textContent = row.viaLocation || '';
-      document.getElementById('pdf-vehicleNumber').textContent = row.vehicleNumber || '';
-      document.getElementById('pdf-driverName').textContent = row.driverName || '';
-      document.getElementById('pdf-transportCompany').textContent = row.transportCompany || '';
-      document.getElementById('pdf-reserved1').textContent = row.reserved1 || '';
-      document.getElementById('pdf-validStart').textContent = this.dateFormatter(null, null, row.validStart);
-      document.getElementById('pdf-validEnd').textContent = this.dateFormatter(null, null, row.validEnd);
-
-      // 设置二维码
-      const qrImg = document.getElementById('pdf-qrcode');
-      qrImg.src = qrCode;
-    },
-
-    /**
-     * 生成PDF文件（格式修复版）
+     * 生成PDF文件（HTML模板水印版）
      */
     generatePdf(fileName) {
       const pdfTemplate = document.getElementById('pdf-template');
       this.loading = true;
-      html2canvas(pdfTemplate, {
-        useCORS: true,
-        scale: 2,
-        dpi: 300,
-        logging: false,
-        timeout: 15000
-      }).then(canvas => {
-        try {
-          const pdf = new jsPDF('p', 'mm', 'a4');
-          const imgData = canvas.toDataURL('image/jpeg', 0.95);
-          pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
-          pdf.save(`包车凭证_${fileName}.pdf`);
 
-          this.loading = false;
-          Message.success('包车凭证下载成功');
-        } catch (error) {
-          console.error('包车凭证下载错误:', error);
-          Message.error('包车凭证下载失败');
-          this.loading = false;
-        }
+      // 确保水印元素已正确渲染
+      this.$nextTick(() => {
+        html2canvas(pdfTemplate, {
+          useCORS: true,
+          scale: 2,
+          dpi: 300,
+          logging: false,
+          timeout: 15000,
+          // 确保字体加载完成
+          onclone: (document) => {
+            // 设置打印样式
+            const style = document.createElement('style');
+            style.textContent = `
+              @media print {
+                @font-face {
+                  font-family: 'SimSun';
+                  src: local('SimSun'), local('宋体');
+                }
+                body {
+                  font-family: 'SimSun', '宋体', serif !important;
+                }
+              }
+            `;
+            document.head.appendChild(style);
+          }
+        }).then(canvas => {
+          try {
+            const pdf = new jsPDF('p', 'mm', 'a4');
+            const imgData = canvas.toDataURL('image/jpeg', 0.95);
+            pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+
+            pdf.save(`包车凭证_${fileName}.pdf`);
+            this.loading = false;
+            Message.success('包车凭证下载成功');
+          } catch (error) {
+            console.error('包车凭证下载错误:', error);
+            Message.error('包车凭证下载失败');
+            this.loading = false;
+          }
+        });
       });
     }
   },
@@ -527,9 +493,41 @@ export default {
   height: 297mm;
   padding: 20px;
   background-color: white;
-  /* 使用系统默认字体 */
+  /* 使用系统默认中文字体 */
   font-family: 'SimSun', '宋体', serif !important;
 }
+
+/* 水印样式 */
+.watermark-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10; /* 确保水印在内容下方 */
+}
+
+.watermark-text {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  color: #CCCCCC;
+  font-size: 28px;
+  transform: rotate(315deg);
+  transform-origin: center;
+  font-family: 'SimSun', '宋体', serif !important;
+  white-space: nowrap;
+
+  /* 四行水印定位 */
+}
+
+.watermark-text:nth-child(1) { top: 20%; left: -40%; width: 140%; }
+.watermark-text:nth-child(2) { top: 32%; left: -10%; width: 120%; }
+.watermark-text:nth-child(3) { top: 65%; left: -5%; width: 100%; }
+.watermark-text:nth-child(4) { top: 75%; left: 25%; width: 80%; }
+
 #title {
   /* 使用系统默认字体 */
   font-family: "SimHei", "Microsoft YaHei", Arial, sans-serif;
@@ -538,7 +536,7 @@ export default {
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  padding: 5px;
 }
 
 .qr-code-image {
@@ -551,6 +549,8 @@ export default {
   padding: 5px !important;
   height: 100% !important;
   box-sizing: border-box !important;
+  position: relative;
+  z-index: 20; /* 确保内容在水印上方 */
 }
 
 .inner-border {

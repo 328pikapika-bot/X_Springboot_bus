@@ -32,7 +32,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     private final SysRoleMenuService sysRoleMenuService;
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void saveRoleMenu(SysRole role) {
         role.setCreateTime(new Date());
         sysRoleMapper.insert(role);
@@ -48,7 +48,7 @@ public class SysRoleServiceImpl extends ServiceImpl<SysRoleMapper, SysRole> impl
     }
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void updateRoleMenu(SysRole role) {
         sysRoleMapper.updateById(role);
         if (CollUtil.isNotEmpty(role.getMenuIdList())) {

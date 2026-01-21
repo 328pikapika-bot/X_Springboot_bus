@@ -35,6 +35,22 @@ const dynamicRoutes = [
 // 定义静态路由
 const staticRoutes = [
 	{
+		path: '/outCode',
+		name: 'outCode',
+		component: () => import('@/views/bus/outCode'),
+		meta: {
+			title: '省外包车凭证页面',
+		},
+	},
+	{
+		path: '/code',
+		name: 'code',
+		component: () => import('@/views/bus/code'),
+		meta: {
+			title: '省内包车凭证页面',
+		},
+	},
+	{
 		path: '/login',
 		name: 'login',
 		component: () => import('@/views/login'),
@@ -181,9 +197,6 @@ export function adminUser(router, to, next) {
 	menuApi
 		.getRouterMenu()
 		.then(async (res) => {
-			// eslint-disable-next-line no-console
-			console.log("后台请求路由进行加载")
-
 			// 存储用户信息到浏览器缓存
 			Session.set('userInfo', res.data.userInfo);
 			// 存储用户信息到vuex
@@ -214,20 +227,18 @@ export function delayNProgressDone(time = 300) {
 	}, time);
 }
 
-// 动态加载后端返回路由路由(模拟数据)
+// 动态加载后端返回路由
 export function getRouterList(router, to, next) {
-	// eslint-disable-next-line no-console
-	console.log("开始加载路由：getRouterList")
 	adminUser(router, to, next);
 }
 
-// 路由加载前
+// 路由处理加载页面 定位code.vue
 router.beforeEach((to, from, next) => {
 	keepAliveSplice(to);
 	NProgress.configure({ showSpinner: false });
 	if (to.meta.title && to.path !== '/login') NProgress.start();
 	let token = Session.get('token');
-	if (to.path === '/login' && !token) {
+	if ((to.path === '/login' && !token) || (to.path === '/code') || (to.path === '/outCode')) {
 		NProgress.start();
 		next();
 		delayNProgressDone();

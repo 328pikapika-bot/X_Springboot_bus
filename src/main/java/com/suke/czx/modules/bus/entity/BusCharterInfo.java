@@ -38,11 +38,11 @@ public class BusCharterInfo implements Serializable {
     @JsonProperty(value = "id")
     public String id;
 
-    @ApiModelProperty(value = "备用字段1")
+    @ApiModelProperty(value = "企业签发人")
     @JsonProperty(value = "reserved1")
     public String reserved1;
 
-    @ApiModelProperty(value = "备用字段2")
+    @ApiModelProperty(value = "区分省内外标识（省内0，省外1）")
     @JsonProperty(value = "reserved2")
     public String reserved2;
 

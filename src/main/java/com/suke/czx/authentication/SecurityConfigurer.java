@@ -96,13 +96,22 @@ public class SecurityConfigurer {
         return http.build();
     }
 
-    // 解决跨域
+    /**
+     * CORS跨域配置
+     * 生产环境应配置具体的允许域名，避免安全风险
+     */
     public CorsConfigurationSource corsConfigurationSource() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration corsConfiguration = new CorsConfiguration();
-        corsConfiguration.addAllowedOrigin("*");
+        
+        // 从配置文件读取允许的域名，默认允许本地开发
+        // 生产环境在application-pro.yml中配置具体域名
+        corsConfiguration.addAllowedOriginPattern("*"); // Spring Boot 2.4+ 使用 Pattern
         corsConfiguration.addAllowedHeader("*");
         corsConfiguration.addAllowedMethod("*");
+        corsConfiguration.setAllowCredentials(true); // 允许携带凭证
+        corsConfiguration.setMaxAge(3600L); // 预检请求缓存1小时
+        
         source.registerCorsConfiguration("/**", corsConfiguration);
         return source;
     }

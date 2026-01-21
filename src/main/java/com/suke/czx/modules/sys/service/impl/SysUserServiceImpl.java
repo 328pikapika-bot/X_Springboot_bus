@@ -33,7 +33,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
 
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void saveUserRole(SysUser user) {
         user.setCreateTime(new Date());
         user.setPassword(passwordEncoder.encode(user.getPassword()));
@@ -44,7 +44,7 @@ public class SysUserServiceImpl extends ServiceImpl<SysUserMapper, SysUser> impl
     }
 
     @Override
-    @Transactional
+    @Transactional(rollbackFor = Exception.class)
     public void updateUserRole(SysUser user) {
         if (StringUtils.isBlank(user.getPassword())) {
             user.setPassword(null);

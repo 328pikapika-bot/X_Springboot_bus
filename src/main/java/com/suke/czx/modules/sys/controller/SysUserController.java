@@ -102,18 +102,27 @@ public class SysUserController extends AbstractController {
     @SysLog("修改密码")
     @RequestMapping(value = "/password", method = RequestMethod.POST)
     public R password(String password, String newPassword) {
-        if (StrUtil.isEmpty(newPassword)) {
-            return R.error("新密码不为能空");
+        if (StrUtil.isEmpty(password)) {
+            return R.error("原密码不能为空");
         }
-        password = passwordEncoder.encode(password);
-        newPassword = passwordEncoder.encode(newPassword);
+        if (StrUtil.isEmpty(newPassword)) {
+            return R.error("新密码不能为空");
+        }
+        if (newPassword.length() < 6) {
+            return R.error("新密码长度不能少于6位");
+        }
 
+        // 1. 先获取用户信息
         SysUser user = sysUserService.getById(getUserId());
+        
+        // 2. 用原密码（明文）与数据库中的加密密码进行匹配
         if (!passwordEncoder.matches(password, user.getPassword())) {
             return R.error("原密码不正确");
         }
-        //更新密码
-        sysUserService.updatePassword(getUserId(), password, newPassword);
+        
+        // 3. 对新密码加密后更新
+        String encodedNewPassword = passwordEncoder.encode(newPassword);
+        sysUserService.updatePassword(getUserId(), user.getPassword(), encodedNewPassword);
         return R.ok();
     }
 

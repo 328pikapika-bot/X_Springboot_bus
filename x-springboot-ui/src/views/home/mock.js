@@ -1,33 +1,33 @@
 // 首页模拟数据
 export const recommendList = [
 	{
-		title: '优惠券',
-		msg: '现金券、折扣券、营销必备',
-		icon: 'el-icon-food',
-		bg: '#48D18D',
-		iconColor: '#64d89d',
+		title: '用户登录管理',
+		msg: '安全验证，用户身份管理',
+		icon: 'el-icon-user',
+		bg: '#409EFF',
+		iconColor: '#69b1ff'
 	},
 	{
-		title: '多人拼团',
-		msg: '社交电商、开辟流量',
-		icon: 'el-icon-shopping-bag-1',
-		bg: '#F95959',
-		iconColor: '#F86C6B',
+		title: '驾驶员资料管理',
+		msg: '驾驶员信息录入与维护',
+		icon: 'el-icon-document',
+		bg: '#52C41A',
+		iconColor: '#73d13d'
 	},
 	{
-		title: '分销中心',
-		msg: '轻松招募分销员，成功推广奖励',
-		icon: 'el-icon-school',
-		bg: '#8595F4',
-		iconColor: '#92A1F4',
+		title: '电子二维码生成',
+		msg: '快速生成车辆电子二维码',
+		icon: 'el-icon-qrcode',
+		bg: '#722ED1',
+		iconColor: '#8762e0'
 	},
 	{
-		title: '秒杀',
-		msg: '超低价抢购引导更多销量',
-		icon: 'el-icon-alarm-clock',
-		bg: '#FEBB50',
-		iconColor: '#FDC566',
-	},
+		title: '电子凭证下载',
+		msg: '凭证文件导出与保存',
+		icon: 'el-icon-download',
+		bg: '#FAAD14',
+		iconColor: '#ffc53d'
+	}
 ];
 
 export const chartsRightList = [

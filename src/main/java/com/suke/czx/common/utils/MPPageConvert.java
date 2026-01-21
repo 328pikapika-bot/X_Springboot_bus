@@ -21,6 +21,10 @@ public class MPPageConvert {
         return keyword;
     }
 
+    public <T> IPage<T> page(int pageNum, int pageSize) {
+        return new Page<>(pageNum, pageSize);
+    }
+
     /**
      * @Author czx
      * @Description //TODO 前台传过来的参数转换为MyBatis Plus的Page

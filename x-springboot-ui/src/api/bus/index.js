@@ -43,6 +43,13 @@ export function useBusApi() {
 			method: 'post',
 			data: params
 		});
-	}
+	},
+	generateQrCodeNotImg: (params) => {
+		return request({
+			url: '/bus/busCharterInfo/generateQrCodeNotImg',  // 正确的包车模块接口
+			method: 'post',
+			data: params
+		});
+	},
 };
 }

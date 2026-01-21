@@ -6,8 +6,8 @@
   "author": "czx",
   "license": "MIT",
   "scripts": {
-    "dev": "vue-cli-service serve",
-    "build": "vue-cli-service build",
+    "dev": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service serve",
+    "build": "set NODE_OPTIONS=--openssl-legacy-provider && vue-cli-service build",
     "lint": "vue-cli-service lint",
     "webpack": "webpack --version"
   },
@@ -24,6 +24,7 @@
     "element-ui": "2.15.6",
     "html2canvas": "^1.4.1",
     "jspdf": "^2.4.0",
+    "jspdf-autotable": "^5.0.2",
     "nprogress": "0.2.0",
     "qrcodejs2-fixes": "0.0.2",
     "screenfull": "5.2.0",

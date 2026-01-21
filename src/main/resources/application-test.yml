@@ -9,3 +9,8 @@ spring:
     host: localhost
     port: 6379
     password:       # 密码（默认为空）
+# 包车业务配置
+bus:
+  charter:
+    in-frontend-url: http://www.csbus.xyz/#/code
+    out-frontend-url: http://www.csbus.xyz/#/outCode
