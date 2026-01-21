@@ -1,0 +1,18 @@
+# 生产环境配置 - 敏感信息必须通过环境变量注入
+# 启动命令示例: java -jar app.jar -DDB_PASSWORD=xxx -DREDIS_PASSWORD=xxx
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:x_springboot}?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+# 包车业务配置
+bus:
+  charter:
+    in-frontend-url: http://www.csbus.xyz/#/code
+    out-frontend-url: http://www.csbus.xyz/#/outCode

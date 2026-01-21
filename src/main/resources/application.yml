@@ -1,0 +1,69 @@
+# Tomcat
+server:
+  port: 8081
+
+spring:
+  # 环境 dev|test|pro
+  profiles:
+    active: dev
+  # jackson时间格式化
+  jackson:
+    time-zone: GMT+8
+    date-format: yyyy-MM-dd HH:mm:ss
+  servlet:
+    multipart:
+      maxFileSize: 104857600 #100MB
+      maxRequestSize: 104857600 #100MB
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher  #解决swaggerUI不匹配接口
+
+swagger:
+  enable: true
+  title: X-SpringBoot API
+  description: API 描述
+  version: 5.0.0
+  author: czx
+  url:
+  email: object_czx@163.com
+
+# autofull 配置
+autofull:
+  showLog: false
+  maxLevel: 1
+  currLevel: 0
+  encryptFlag: "@autofull@"
+  encryptKeys: "abcdefg123456789"
+
+# 文件存储配置
+# storage.type: local(本地存储) / aliyun(阿里云OSS)
+storage:
+  type: ${STORAGE_TYPE:local}
+  # 本地存储配置
+  local:
+    path: ${LOCAL_STORAGE_PATH:/data/upload}
+    domain: ${LOCAL_STORAGE_DOMAIN:http://localhost:8081/files}
+  # 阿里云OSS配置
+  aliyun:
+    endpoint: ${ALIYUN_OSS_ENDPOINT:oss-cn-hangzhou.aliyuncs.com}
+    accessKeyId: ${ALIYUN_OSS_ACCESS_KEY_ID:}
+    accessKeySecret: ${ALIYUN_OSS_ACCESS_KEY_SECRET:}
+    bucketName: ${ALIYUN_OSS_BUCKET:}
+    domain: ${ALIYUN_OSS_DOMAIN:}
+    prefix: ${ALIYUN_OSS_PREFIX:}
+
+# mybatis-plus配置
+mybatis-plus:
+  # MyBatis Mapper所对应的XML文件位置
+  mapper-locations: classpath:/mapper/**/*Mapper.xml
+  global-config:
+    # 关闭MP3.0自带的banner
+    banner: false
+    db-config:
+      # 主键类型: AUTO(自增), ASSIGN_ID(雪花算法), ASSIGN_UUID(UUID)
+      id-type: ASSIGN_UUID
+      # 字段策略: IGNORED(忽略), NOT_NULL(非NULL), NOT_EMPTY(非空)
+      field-strategy: NOT_NULL
+      # 默认数据库表下划线命名
+      table-underline: true
+

@@ -1,0 +1,18 @@
+# 开发环境配置 - 敏感信息通过环境变量注入
+# 本地开发可在IDE的环境变量中配置，或使用默认值
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:your-password}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:x_springboot}?characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&serverTimezone=GMT%2B8&allowPublicKeyRetrieval=true
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD:}
+# 包车业务配置
+bus:
+  charter:
+    in-frontend-url: http://localhost:9999/#/code
+    out-frontend-url: http://localhost:9999/#/outCode
