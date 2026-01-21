@@ -75,4 +75,7 @@
 - UUID 主键，保证数据唯一性
 - 前后端分离，接口 RESTful 规范
 - 支持分页查询和条件筛选
->>>>>>> master
+
+<img width="2520" height="1539" alt="image" src="https://github.com/user-attachments/assets/c86656b8-2469-4661-bcb2-af584d98c8a3" />
+
+<img width="2520" height="1500" alt="image" src="https://github.com/user-attachments/assets/0e9594a6-caf3-4255-9d30-457ff99a2125" />
